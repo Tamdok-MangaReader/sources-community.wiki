@@ -1,5 +1,3 @@
-# Getting started
-
 ## 1. Create a source folder
 
 ```bash
