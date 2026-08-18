@@ -69,6 +69,7 @@ const source = {
 
   async getPageList(manga, chapter, ctx) {
     // ...
+    // Optional: { url, width, height } when the site knows the image size
     return [{ url: "https://..." }];
   },
 };
