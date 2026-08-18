@@ -44,6 +44,7 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 - Manga and chapter `key` values must be stable across calls.
 - Pages are numbered from **1** (`page: 1` is the first page).
 - Fill in `status`, `contentRating`, `viewer`, authors, and tags in `getMangaUpdate` when the site provides them.
+- If `getPageList` can get image pixel sizes from the API, return `width` and `height` on each page so the reader can lay out webtoon strips correctly.
 - Do not block the UI: return partial data and set `hasNextPage` correctly.
 
 ## Help
