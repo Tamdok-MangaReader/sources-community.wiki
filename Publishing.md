@@ -1,5 +1,3 @@
-# Publishing and registry
-
 ## Local build
 
 ```bash
