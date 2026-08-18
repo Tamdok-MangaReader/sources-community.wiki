@@ -48,6 +48,6 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 
 ## Help
 
-Issues and pull requests: [tamdok-sources](https://github.com/Tamdok-MangaReader/tamdok-sources).
+Issues and pull requests: [sources-community](https://github.com/Tamdok-MangaReader/sources-community/issues).
 
 Tamdok app: [Tamdok](https://github.com/Tamdok-MangaReader/Tamdok).
