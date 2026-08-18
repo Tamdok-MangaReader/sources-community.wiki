@@ -122,7 +122,7 @@ Pages for the reader.
 
 ```javascript
 // Image URL
-{ url: "https://cdn.example/page.jpg", thumbnail?: "..." }
+{ url: "https://cdn.example/page.jpg", thumbnail?: "...", width?: 720, height?: 4000 }
 
 // Text page
 { text: "..." }
@@ -130,6 +130,22 @@ Pages for the reader.
 // ZIP/CBZ (app downloads and unpacks image entries)
 { zipUrl: "https://.../chapter.zip", zipEntry?: "optional/path/filter", thumbnail?: "..." }
 ```
+
+
+`width` and `height` are optional pixel sizes of the image. If the site or API already knows them, return both. The reader uses them to reserve the correct page height **before** the image downloads. That avoids cropped webtoon strips and “skipped” pages while the file is still loading.
+
+- Values are CSS pixels of the **full** image (`720` × `4000`, not a display size).
+- Send **both** or neither. A single dimension is ignored.
+- Omit them when the size is unknown; the reader will measure the image on load.
+- ZIP pages do not need `width`/`height` — the archive is unpacked first.
+
+Example (JSON API that includes dimensions):
+
+```javascript
+return pages.map((page) => ({ url: page.url, ...(page.width > 0 ? { width: page.width } : {}), ...(page.height > 0 ? { height: page.height } : {}), }));
+```
+
+See [en.asurascans](https://github.com/Tamdok-MangaReader/sources-community/tree/main/sources/en.asurascans) for a live source that does this.
 
 ZIP pages are expanded automatically: the app downloads the archive, extracts image files (sorted naturally), and converts them to data URLs for the reader. Use `zipEntry` to filter paths inside the archive.
 
@@ -226,4 +242,4 @@ See [sources/en.asurascans/index.js](../sources/en.asurascans/index.js):
 - `getHome` parses Trending and Latest Updates HTML sections
 - `getFilters` + `getSearchMangaList` build browse URLs
 - `getMangaUpdate` uses the chapters API with HTML fallback
-- `getPageList` tries the pages REST API, then Astro props
+- `getPageList` tries the pages REST API, then Astro props. When the payload includes image sizes, each page also returns `width` and `height`.
