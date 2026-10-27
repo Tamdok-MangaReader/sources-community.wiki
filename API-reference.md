@@ -202,6 +202,7 @@ Full object after `getMangaUpdate`:
   tags: ["Action", "Fantasy"],
   status: "ongoing",
   contentRating: "safe",
+  rating: "4.6",
   viewer: "webtoon",
   chapters: [ ... ]
 }
