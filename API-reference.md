@@ -99,7 +99,7 @@ Series details and chapter list.
 Descriptions may use `\n\n`-separated blocks. The app parses libgroup-style text:
 
 - A block with star characters and a numeric score → star rating on the detail screen
-- A block starting with `Альтернативные названия:` → alternative titles
+- A block starting with `Альтернативные названия:` or `Alt titles:` → alternative titles
 - The first other block → synopsis (supports `<br>` line breaks)
 
 Example:
@@ -108,7 +108,7 @@ Example:
 description: [
   "Story summary with <br> line breaks.",
   "★★★★✮ 4.5",
-  "Альтернативные названия:<br>Alt Title 1<br>Alt Title 2",
+  "Alt titles:<br>Alt Title 1<br>Alt Title 2",
 ].join("\n\n")
 ```
 
@@ -194,6 +194,7 @@ Full object after `getMangaUpdate`:
 {
   key: "series-slug",
   title: "Title",
+  altTitles: ["Title1", "Title2", ...],
   cover: "https://...",
   url: "https://...",
   description: "Synopsis...",
