@@ -261,6 +261,7 @@ These types work in `source.json` for Tamdok JavaScript sources:
 | `select` | `id`, `title`, `options[]`, `default?` | Picker |
 | `text` | `id`, `title`, `default?`, `placeholder?`, `secure?` | Text field (masked when `secure: true`) |
 | `link` | `id`, `title`, `url` | Opens URL in browser |
+| `login` | `id`, `title`, `url` | Opens URL in browser ans saves cookie |
 
 Example with grouped server settings:
 
