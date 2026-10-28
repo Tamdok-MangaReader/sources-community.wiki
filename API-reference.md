@@ -200,10 +200,10 @@ Full object after `getMangaUpdate`:
   authors: ["Author"],
   artists: ["Artist"],
   tags: ["Action", "Fantasy"],
-  status: "ongoing",
-  contentRating: "safe",
+  status: "unknown" | "ongoing" | "completed" | "hiatus" | "cancelled",
+  contentRating: "safe" | "suggestive" | "nsfw",
   rating: "4.6",
-  viewer: "webtoon",
+  viewer: "default" | "rtl" | "ltr" | "webtoon" | "vertical",
   chapters: [ ... ]
 }
 ```
