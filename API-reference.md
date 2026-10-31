@@ -5,8 +5,10 @@ The source module is exported as `module.exports = { source }`. All methods are 
 ```javascript
 {
   sourceId: "en.example.tamdok",
-  request: { get, post, fetch },
-  defaults: { get, set }
+  request: { get, post, fetch, getBytes },
+  defaults: { get, set },
+  cookies: Promise<object | null>,   // cookies saved by the source's web login
+  files: { saveImage }
 }
 ```
 
@@ -33,7 +35,37 @@ const response = await ctx.request.post(url, {
 });
 ```
 
+`get`, `post` and `fetch` resolve to a buffered response: `status`, `url`, `text()`, `json()` and `html()` (a [node-html-parser](https://github.com/taoqf/node-html-parser) element: `querySelector`, `querySelectorAll`, `getAttribute`, `.text`, `.rawText`, `.innerHTML`). They can be called repeatedly on the same response. Avoid `:has()` / `:contains()` in selectors; loop over elements and check `.text` instead.
+
+Always use `ctx.request`, never `fetch()` directly: requests go through the shared layer (per-host throttling, retries, Cloudflare clearance, short GET cache).
+
 The runtime merges your headers with defaults (User-Agent, Referer, Accept). See [getting-started](https://github.com/Tamdok-MangaReader/sources-community/wiki/getting-started#4-http-and-html).
+
+### ctx.request.getBytes
+
+Binary GET for protobuf APIs and encrypted images. It skips the GET cache and request sharing, and the body is read with `await response.bytes()` (a `Uint8Array`). `text()` / `json()` still work on text bodies; `bytes()` throws on responses that did not come from `getBytes`.
+
+```javascript
+const response = await ctx.request.getBytes(url, { headers: { Referer: base } });
+const bytes = await response.bytes();
+```
+
+### ctx.files.saveImage
+
+`await ctx.files.saveImage(bytes, "jpg")` stores a `Uint8Array` in the app cache and returns a `file://` URI. Return it as the `url` of a page when the image must be decoded or decrypted first. Files older than two days are pruned automatically; downloading a chapter copies them into the download folder, so offline reading keeps working. Extension defaults to `jpg`.
+
+```javascript
+const plain = bytes.map((b, i) => b ^ key[i % key.length]);
+return { url: await ctx.files.saveImage(plain, "jpg") };
+```
+
+### ctx.cookies
+
+A **promise** (not a plain object) that resolves to the cookies captured by the source's web login, or `null`. Always `await` it and tolerate `null`/`undefined`:
+
+```javascript
+const cookies = (await ctx.cookies) ?? {};
+```
 
 ---
 

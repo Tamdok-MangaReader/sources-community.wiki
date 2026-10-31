@@ -22,6 +22,10 @@ The format is similar to [Aidoku](https://github.com/Aidoku-Community/sources), 
 |--------|-------------|
 | `sources/template/` | Minimal scaffold (search, detail, reader) |
 | `sources/en.asurascans/` | Full example: home, listings, filters, settings, API fallback |
+| `sources/multi.mangaplus/` | Binary data: protobuf API, XOR-decrypted images via `getBytes` + `files.saveImage` |
+| `sources/multi.mangafire/` | Request signing (VRF) and `getHome` |
+| `sources/en.batcave/`, `sources/en.readcomicsonline/` | Western comics with `viewer: "rtl"` by default |
+| `sources/ru.senkuro/`, `sources/ru.mangalib/` | Templated sources (see [Templates](Templates)) |
 
 ## Comparison with Aidoku
 
@@ -33,6 +37,7 @@ The format is similar to [Aidoku](https://github.com/Aidoku-Community/sources), 
 | Home | `getHome()` returns JSON layout | `get_home` + partial results |
 | Filters | `getFilters()` or `filters.json` | `filters.json` or dynamic |
 | Locked chapters | `locked: true` on chapter objects | Same |
+| Binary responses / decoded images | `ctx.request.getBytes`, `ctx.files.saveImage` | Full net + image API |
 | ZIP/CBZ pages | `{ zipUrl, zipEntry? }` in `getPageList` | `PageContent::Zip` |
 | Canvas / WebView JS | Not available | Available in WASM host |
 
@@ -45,6 +50,8 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 - Pages are numbered from **1** (`page: 1` is the first page).
 - Fill in `status`, `contentRating`, `viewer`, authors, and tags in `getMangaUpdate` when the site provides them.
 - If `getPageList` can get image pixel sizes from the API, return `width` and `height` on each page so the reader can lay out webtoon strips correctly.
+- Pages that need decoding (encrypted or split images) return `file://` URLs from `ctx.files.saveImage`; plain pages stay as remote `url`s.
+- Western comics: return `viewer: "rtl"` when the repository wants right-to-left as the default.
 - Do not block the UI: return partial data and set `hasNextPage` correctly.
 
 ## Help

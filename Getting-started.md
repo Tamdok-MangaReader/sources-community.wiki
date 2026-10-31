@@ -27,7 +27,7 @@ The `template/` folder is not included in builds.
     "url": "https://example.com",
     "contentRating": 0,
     "languages": ["en"],
-    "minAppVersion": "0.1.0"
+    "minAppVersion": "1.3"
   },
   "listings": [
     { "id": "popular", "name": "Popular", "kind": "grid" }
@@ -106,6 +106,8 @@ Response shape:
   html: () => HTMLElement  // node-html-parser
 }
 ```
+
+`ctx.request.getBytes(url)` returns the same shape plus `bytes()` for binary bodies (see the API reference).
 
 The app adds browser-like headers automatically:
 

@@ -104,7 +104,7 @@ After merge:
       "languages": ["en"],
       "contentRating": 0,
       "baseURL": "https://asurascans.com",
-      "minAppVersion": "0.1.0",
+      "minAppVersion": "1.3",
       "maxAppVersion": "1.0.0"
     }
   ]
@@ -136,3 +136,15 @@ If the source relies on newer app APIs (e.g. home `filters`), set the minimum Ta
 - Respect robots.txt and site terms of service.
 - Do not bypass paywalls without permission.
 - Respect rate limits; avoid hundreds of parallel requests from a single method.
+
+## App version compatibility
+
+`info.minAppVersion` and `info.maxAppVersion` are copied into the registry (`index.min.json`) and enforced by Tamdok:
+
+- A source whose `minAppVersion` is newer than the installed app is shown in **Available** with a "Needs app X+" note and cannot be installed; updates to it are not offered.
+- `maxAppVersion` blocks installation on newer apps in the same way.
+- Versions are compared numerically part by part (`1.10` is newer than `1.9`).
+- Only Tamdok (`.tamdok`) entries are checked. Aidoku `.aix` entries use Aidoku's own version numbers and are never blocked.
+- Sideloaded `.tamdok` files are not checked.
+
+Set `minAppVersion` to the first app release that has every feature the source uses, for example the release that added `ctx.request.getBytes` and `ctx.files.saveImage` for `multi.mangaplus`.

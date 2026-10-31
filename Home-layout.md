@@ -173,3 +173,23 @@ In Aidoku this is a banner strip. In Tamdok JS use `scroller` + `scrollerEntries
 - Do not block home: return at least one section with data.
 - For heavy sites, start with one scroller and add sections later.
 - A `listing` on a section opens that browse tab in the same source.
+
+## Home enrichment and `skipHomeEnrichment`
+
+After `getHome()` returns, the app fills in missing data for non-Aidoku sources: for every `scroller` tile without chapters it calls `getMangaUpdate(manga, false, true)` (two at a time) to show the latest chapter. For a home with dozens of tiles this means dozens of extra requests right after opening the source, which can hit rate limits or protected APIs (signed requests, Cloudflare) and make the home load slowly or fail.
+
+A source can opt out in `source.json`:
+
+```json
+{
+  "info": { "...": "..." },
+  "config": { "skipHomeEnrichment": true }
+}
+```
+
+With this flag the home is shown exactly as `getHome()` returned it. Use it when:
+
+- every detail request is signed or rate-limited (MangaFire, MangaPlus);
+- `getHome` already returns everything the tiles need (put `chapters` on entries, or use `mangaChapterList` with `chapterEntries`).
+
+Without the flag nothing changes for existing sources.
