@@ -261,7 +261,7 @@ These types work in `source.json` for Tamdok JavaScript sources:
 | `select` | `id`, `title`, `options[]`, `default?` | Picker |
 | `text` | `id`, `title`, `default?`, `placeholder?`, `secure?` | Text field (masked when `secure: true`) |
 | `link` | `id`, `title`, `url` | Opens URL in browser |
-| `login` | `id`, `title`, `url` | Opens URL in browser ans saves cookie |
+| `login` | `id`, `title`, `url`, optional `captureLocalStorage` | Opens URL in browser and saves cookies. With `captureLocalStorage: { "key": "auth", "setting": "authToken" }` it instead copies that `localStorage` value of the site into the text setting `authToken` (for sites that keep the access token there; app 1.3+) |
 
 Example with grouped server settings:
 
