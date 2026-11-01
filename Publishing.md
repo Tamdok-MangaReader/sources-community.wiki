@@ -1,9 +1,26 @@
-## Local build
+How a source goes from your machine to users: local build, testing, versioning, the registry and the pull request process.
+
+**Contents**
+
+- [Check and build locally](#check-and-build-locally)
+- [Testing in Tamdok](#testing-in-tamdok)
+- [Versioning and release](#versioning)
+- [Registry format](#indexminjson-format)
+- [App version compatibility](#app-version-compatibility)
+- [Pull request checklist](#pull-request-checklist)
+- [Content rules](#nsfw)
+
+# Build
+
+## Check and build locally
 
 ```bash
 npm install
-node scripts/build.mjs
+npm run verify          # manifest, syntax and type checks
+node scripts/build.mjs  # or: npm run build
 ```
+
+See [Types and checks](Types-and-checks) for what `verify` covers.
 
 The script:
 
@@ -33,6 +50,8 @@ Optional registry icon: place `static/registry-icon.png` (or set `"icon": "my-ic
 | `Payload/icon.png`      | `icon.png` (if present)         |
 | `Payload/filters.json`  | `filters.json` (if present)     |
 | `Payload/settings.json` | `settings` array in source.json |
+
+# Test
 
 ## Testing in Tamdok
 
@@ -70,6 +89,8 @@ If you have both repos cloned:
 pnpm run sync:sources
 ```
 
+# Release
+
 ## Versioning
 
 - `info.version` in `source.json` is an integer.
@@ -78,15 +99,33 @@ pnpm run sync:sources
 
 For breaking changes (e.g. manga `key` format), document in the PR and migrate keys in `getMangaUpdate` when possible.
 
+In pull requests `npm run check -- --base origin/main` (run by CI) warns when a changed source keeps its previous `info.version`.
+
 ## GitHub Pages
 
-Workflow `.github/workflows/build.yaml` builds sources on push to `main` and publishes `public/`.
+Two workflows run in `.github/workflows/`:
+
+- `check.yaml` runs the checks, the type check and a trial build on every pull request and push.
+- `build.yaml` repeats the checks on push to `main`, builds the packages and publishes `public/`. A failing check stops the deploy.
 
 After merge:
 
 1. Check Actions
 2. Open the Pages URL
 3. Confirm `index.min.json` lists your source
+
+## Pull request checklist
+
+- [ ] `npm run verify` passes (CI runs it too)
+- [ ] Unique `info.id`
+- [ ] `version` bumped if the source was already in the registry
+- [ ] 128x128 PNG icon when possible
+- [ ] Search, detail, chapters, and reader tested on the live site
+- [ ] No hardcoded personal tokens
+- [ ] `contentRating` matches site content
+- [ ] Short PR description: site name and what you tested
+
+# Registry
 
 ## index.min.json format
 
@@ -113,30 +152,6 @@ After merge:
 
 `baseURL` comes from `info.url` in `source.json`. Registry `name` and `iconURL` come from `static/registry.json` and `static/registry-icon.png` at build time.
 
-## Pull request checklist
-
-- [ ] Unique `info.id`
-- [ ] `version` bumped if the source was already in the registry
-- [ ] 128x128 PNG icon when possible
-- [ ] Search, detail, chapters, and reader tested on the live site
-- [ ] No hardcoded personal tokens
-- [ ] `contentRating` matches site content
-- [ ] Short PR description: site name and what you tested
-
-## NSFW
-
-Set `"contentRating": 1` or `2` in `source.json`. Users can hide NSFW sources in Tamdok settings.
-
-## minAppVersion
-
-If the source relies on newer app APIs (e.g. home `filters`), set the minimum Tamdok version that supports them.
-
-## Ethics
-
-- Respect robots.txt and site terms of service.
-- Do not bypass paywalls without permission.
-- Respect rate limits; avoid hundreds of parallel requests from a single method.
-
 ## App version compatibility
 
 `info.minAppVersion` and `info.maxAppVersion` are copied into the registry (`index.min.json`) and enforced by Tamdok:
@@ -148,3 +163,19 @@ If the source relies on newer app APIs (e.g. home `filters`), set the minimum Ta
 - Sideloaded `.tamdok` files are not checked.
 
 Set `minAppVersion` to the first app release that has every feature the source uses, for example the release that added `ctx.request.getBytes` and `ctx.files.saveImage` for `multi.mangaplus`.
+
+## minAppVersion
+
+If the source relies on newer app APIs (e.g. home `filters`), set the minimum Tamdok version that supports them.
+
+# Rules
+
+## NSFW
+
+Set `"contentRating": 1` or `2` in `source.json`. Users can hide NSFW sources in Tamdok settings.
+
+## Ethics
+
+- Respect robots.txt and site terms of service.
+- Do not bypass paywalls without permission.
+- Respect rate limits; avoid hundreds of parallel requests from a single method.

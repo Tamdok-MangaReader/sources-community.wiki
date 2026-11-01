@@ -320,4 +320,4 @@ Implement `getMangaList(listing, page, ctx)` for each `id`. For dynamic tabs (e.
 
 Home sections with `kind: "filters"` pass the same `FilterValue` objects as search. Filter IDs must match `filters.json` / `getFilters`.
 
-See [home-layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/home-layout).
+See [home-layout](Home-layout).

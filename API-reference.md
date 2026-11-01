@@ -1,34 +1,15 @@
 The source module is exported as `module.exports = { source }`. All methods are async. The second argument is always `ctx` (Tamdok context).
 
-## Types
+**Contents**
 
-`types/tamdok.d.ts` (in both `sources-community` and `sources`) describes the whole API. Use it through a JSDoc annotation, no build step needed:
+- [Context (`ctx`)](#context-ctx)
+- [Core methods](#core-methods-minimal-source): `getSearchMangaList`, `getMangaUpdate`, `getPageList`
+- [Optional methods](#optional-methods): `getHome`, `getListings`, `getMangaList`, `getFilters`
+- [Manga type](#manga-type-minimal-vs-full)
+- [Normalization](#normalization), [Call order](#call-order-in-the-app), [Errors](#errors)
+- [Example flow](#example-flow-asura-scans)
 
-```javascript
-/** @type {import("../../types/tamdok").TamdokSourceModule} */
-const source = {/* ... */};
-```
-
-| Type                                                             | Describes                                                                                                      |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `TamdokSourceModule`                                             | The object in `module.exports = { source }`: every method and its signature                                    |
-| `TamdokSourceContext`                                            | The `ctx` argument: `request`, `defaults`, `cookies`, `files`, `sourceId`                                      |
-| `TamdokRequest`, `TamdokResponse`                                | `ctx.request.*` and what it returns (`text`, `json`, `html`, `bytes`)                                          |
-| `Manga`, `Chapter`, `Page`, `MangaPageResult`                    | Data returned to the app                                                                                       |
-| `Listing`, `FilterDefinition`, `FilterValue`, `SourceListParams` | Listings and filters                                                                                           |
-| `HomeLayout`, `HomeComponent`                                    | `getHome` result (see [Home layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/Home-layout)) |
-| `TamdokSourceManifest`, `SourceInfo`, `TamdokSettingDefinition`  | Shape of `source.json`                                                                                         |
-
-Run `npm run typecheck` from the repository root (`tsconfig.json` is included). `npm run check` validates manifests and scripts, and `npm run verify` runs both; the same checks run in CI on every pull request.
-
-Things to know:
-
-- The check is lenient (`strict: false`). `status`, `contentRating`, `viewer` and `kind` suggest the documented values but accept any string, and filters built dynamically are accepted too. The app validates them at runtime.
-- `response.html()` is a node-html-parser element, not a browser DOM: use `querySelector`, `querySelectorAll`, `getAttribute`, `.text`. If `node-html-parser` is not installed in the repository, `html()` is typed as `any`.
-- `ctx.defaults.get` and `ctx.cookies` are typed as `any`.
-- Set `error.fatal = true` to stop the app from retrying a failed request (declared in `types/globals.d.ts`).
-- In templates, `CONFIG` and `HOOKS` are declared in `types/globals.d.ts` (`sources-community` only).
-- The file mirrors `parsers/shared/types.ts` in the Tamdok app repository. Update both when the API changes.
+Type definitions for all of these are in [Types and checks](Types-and-checks).
 
 ## Context (ctx)
 
@@ -52,7 +33,7 @@ await ctx.defaults.set("sessionToken", "abc");
 - `get(key, fallback?)` reads user settings from the app, merged with defaults from `source.json`.
 - `set(key, value)` updates the in-memory value for the current app session only. It does **not** write back to Tamdok settings storage. Use it for temporary tokens or cached values during a request chain.
 
-See [filters-and-settings](https://github.com/Tamdok-MangaReader/sources-community/wiki/filters-and-settings) for the settings schema.
+See [filters-and-settings](Filters-and-settings) for the settings schema.
 
 ### ctx.request
 
@@ -69,7 +50,7 @@ const response = await ctx.request.post(url, {
 
 Always use `ctx.request`, never `fetch()` directly: requests go through the shared layer (per-host throttling, retries, Cloudflare clearance, short GET cache).
 
-The runtime merges your headers with defaults (User-Agent, Referer, Accept). See [getting-started](https://github.com/Tamdok-MangaReader/sources-community/wiki/getting-started#4-http-and-html).
+The runtime merges your headers with defaults (User-Agent, Referer, Accept). See [getting-started](Getting-started#4-http-and-html).
 
 ### ctx.request.getBytes
 
@@ -222,7 +203,7 @@ ZIP pages are expanded automatically: the app downloads the archive, extracts im
 
 ### getHome(ctx)
 
-Custom home screen. Returns `{ components: HomeComponent[] }`. See [home-layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/home-layout).
+Custom home screen. Returns `{ components: HomeComponent[] }`. See [home-layout](Home-layout).
 
 ### getListings(ctx)
 
@@ -243,7 +224,7 @@ Paginated listing for a browse tab. Same return shape as `getSearchMangaList`.
 
 ### getFilters(ctx)
 
-Dynamic search filters. Alternative to `filters.json`. See [filters-and-settings](https://github.com/Tamdok-MangaReader/sources-community/wiki/filters-and-settings).
+Dynamic search filters. Alternative to `filters.json`. See [filters-and-settings](Filters-and-settings).
 
 ---
 
@@ -306,7 +287,7 @@ Throw `Error` with a clear message; it is shown to the user. For empty results, 
 
 ## Example flow (Asura Scans)
 
-See [sources/en.asurascans/index.js](../sources/en.asurascans/index.js):
+See [sources/en.asurascans/index.js](https://github.com/Tamdok-MangaReader/sources-community/blob/main/sources/en.asurascans/index.js):
 
 - `getHome` parses Trending and Latest Updates HTML sections
 - `getFilters` + `getSearchMangaList` build browse URLs

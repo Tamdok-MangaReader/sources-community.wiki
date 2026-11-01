@@ -1,3 +1,7 @@
+Step-by-step guide to your first source: from copying the template to installing it in Tamdok.
+
+**Steps:** 1. Create a folder · 2. `source.json` · 3. `module.exports` · 4. HTTP and HTML · 5. Settings · 6. Check, build, install · 7. Debugging
+
 ## 1. Create a source folder
 
 ```bash
@@ -75,21 +79,7 @@ const source = {
 module.exports = { source };
 ```
 
-### Type checking (optional)
-
-The repository ships `types/tamdok.d.ts`. Annotate `source` with a JSDoc comment to get autocomplete for `ctx`, the parameters of every method, and the objects you return:
-
-```javascript
-/** @type {import("../../types/tamdok").TamdokSourceModule} */
-const source = {
-  async getSearchMangaList({ query, page }, ctx) {
-    // `ctx.request.` suggests get / post / fetch / getBytes
-    return { entries: [], hasNextPage: false };
-  },
-};
-```
-
-Check all sources at once with `npm run typecheck`, or run `npm run verify` for the type check plus manifest and syntax checks. The comment is ignored at runtime and the types are not included in the `.tamdok` package. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
+> **Tip:** add `/** @type {import("../../types/tamdok").TamdokSourceModule} */` above `const source` to get autocomplete and type checks. See [Types and checks](Types-and-checks).
 
 ## 4. HTTP and HTML
 
@@ -185,28 +175,33 @@ const token = ctx.defaults.get("apiToken", "");
 
 Supported setting types for Tamdok JS: `group`, `section`, `switch`, `select`, `text`, `link`.
 
-See [filters-and-settings](https://github.com/Tamdok-MangaReader/sources-community/wiki/filters-and-settings) for the full settings reference (including Aidoku WASM-only types).
+See [Filters and settings](Filters-and-settings) for the full settings reference (including Aidoku WASM-only types).
 
-## 6. Build and install
+## 6. Check, build and install
 
 ```bash
 npm install
-node scripts/build.mjs
+npm run verify          # manifest, syntax and type checks
+node scripts/build.mjs  # or: npm run build
 ```
 
 Output: `public/sources/en.mysite.tamdok-v1.tamdok`
 
-In Tamdok: Settings > Sources > Import, or add the registry from [publishing](https://github.com/Tamdok-MangaReader/sources-community/wiki/publishing).
+In Tamdok: Settings > Sources > Import, or add the registry from [Publishing](Publishing).
 
 ## 7. Debugging
 
+- Run `npm run verify` after every change: it catches syntax errors, typos in `ctx` calls and invalid manifests.
 - Start from `template` and add one method at a time.
-- Compare with [en.asurascans/index.js](../sources/en.asurascans/index.js).
+- Compare with [en.asurascans/index.js](https://github.com/Tamdok-MangaReader/sources-community/blob/main/sources/en.asurascans/index.js).
 - Test search, manga detail, chapter list, and reader.
 - On errors, check the in-app message and Metro logs.
 
 ## Next steps
 
-- [api-reference](https://github.com/Tamdok-MangaReader/sources-community/wiki/api-reference) - all methods and types
-- [home-layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/home-layout) - custom home screen
-- [filters-and-settings](https://github.com/Tamdok-MangaReader/sources-community/wiki/filters-and-settings) - search filters
+- [API reference](API-reference): all methods and data types
+- [Types and checks](Types-and-checks): editor types, `npm run verify`, CI
+- [Home layout](Home-layout): custom home screen
+- [Filters and settings](Filters-and-settings): search filters and settings
+- [Templates](Templates): share code between sites on the same engine
+- [Publishing](Publishing): versioning, registry, pull requests

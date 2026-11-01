@@ -10,22 +10,28 @@ The format is similar to [Aidoku](https://github.com/Aidoku-Community/sources), 
 
 ## Where to start
 
-1. [Getting started](https://github.com/Tamdok-MangaReader/sources-community/wiki/getting-started) - folder layout, first source, debugging.
-2. [API reference](https://github.com/Tamdok-MangaReader/sources-community/wiki/api-reference) - all methods, data types, `ctx` context.
-3. [Home layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/home-layout) - scroller, grid, big scroller, chapter lists.
-4. [Filters and settings](https://github.com/Tamdok-MangaReader/sources-community/wiki/filters-and-settings) - search, `filters.json`, settings.
-5. [Publishing](https://github.com/Tamdok-MangaReader/sources-community/wiki/publishing) - build, registry, versioning.
+| Step | Page | What you get |
+| ---- | ---- | ------------ |
+| 1 | [Getting started](Getting-started) | Folder layout, first source, debugging |
+| 2 | [API reference](API-reference) | All methods, data types, `ctx` context |
+| 3 | [Types and checks](Types-and-checks) | Editor autocomplete, `npm run verify`, CI |
+| 4 | [Home layout](Home-layout) | Scroller, grid, big scroller, chapter lists |
+| 5 | [Filters and settings](Filters-and-settings) | Search filters, `filters.json`, settings |
+| 6 | [Templates](Templates) | Shared code for sites on the same engine |
+| 7 | [Publishing](Publishing) | Build, registry, versioning, pull requests |
 
 ## Examples in this repo
 
-| Folder                                                | Description                                                                        |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `sources/template/`                                   | Minimal scaffold (search, detail, reader)                                          |
-| `sources/en.asurascans/`                              | Full example: home, listings, filters, settings, API fallback                      |
-| `sources/multi.mangaplus/`                            | Binary data: protobuf API, XOR-decrypted images via `getBytes` + `files.saveImage` |
-| `sources/multi.mangafire/`                            | Request signing (VRF) and `getHome`                                                |
-| `sources/en.batcave/`, `sources/en.readcomicsonline/` | Western comics with `viewer: "rtl"` by default                                     |
-| `sources/ru.senkuro/`, `sources/ru.mangalib/`         | Templated sources (see [Templates](Templates))                                     |
+| Folder | Description |
+| ------ | ----------- |
+| `sources/template/` | Minimal scaffold (search, detail, reader), commented |
+| `sources/en.asurascans/` | Full example: home, listings, filters, settings, API fallback |
+| `sources/en.mangadex/` | JSON API with settings and filters |
+| `sources/multi.mangaplus/` | Binary data: protobuf API, XOR-decrypted images via `getBytes` + `files.saveImage` |
+| `sources/multi.mangafire/` | Request signing (VRF) and `getHome` |
+| `sources/multi.webtoon/`, `sources/ko.naverwebtoon/` | WEBTOON and Naver Webtoon |
+| `sources/en.readcomicsonline/` | Western comics with `viewer: "rtl"` by default |
+| `sources/ru.senkuro/`, `sources/ru.mangalib/` | Templated sources (see [Templates](Templates)) |
 
 ## Comparison with Aidoku
 
@@ -53,7 +59,7 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 - Pages that need decoding (encrypted or split images) return `file://` URLs from `ctx.files.saveImage`; plain pages stay as remote `url`s.
 - Western comics: return `viewer: "rtl"` when the repository wants right-to-left as the default.
 - Do not block the UI: return partial data and set `hasNextPage` correctly.
-- Annotate `source` with `TamdokSourceModule` (`types/tamdok.d.ts`) and run `npm run verify` (manifest checks + type check) before opening a pull request. The same checks run in CI. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
+- Annotate `source` with `TamdokSourceModule` and run `npm run verify` before opening a pull request. The same checks run in CI. See [Types and checks](Types-and-checks).
 
 ## Help
 
