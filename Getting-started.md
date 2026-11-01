@@ -29,25 +29,23 @@ The `template/` folder is not included in builds.
     "languages": ["en"],
     "minAppVersion": "1.3"
   },
-  "listings": [
-    { "id": "popular", "name": "Popular", "kind": "grid" }
-  ]
+  "listings": [{ "id": "popular", "name": "Popular", "kind": "grid" }]
 }
 ```
 
 `info` fields:
 
-| Field | Description |
-|-------|-------------|
-| `id` | Unique identifier |
-| `name` | Display name in the app |
-| `version` | Integer; bump when you change parsing |
-| `url` | Site base URL (used for Referer and registry `baseURL`) |
-| `urls` | Optional URL list when a source covers multiple domains; first entry is the base URL |
-| `languages` | Language codes (`en`, `ru`, ...) |
-| `contentRating` | `0` safe, `1` suggestive, `2` nsfw |
-| `minAppVersion` | Minimum Tamdok version (registry metadata) |
-| `maxAppVersion` | Optional upper bound if the source needs an older app build |
+| Field           | Description                                                                          |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `id`            | Unique identifier                                                                    |
+| `name`          | Display name in the app                                                              |
+| `version`       | Integer; bump when you change parsing                                                |
+| `url`           | Site base URL (used for Referer and registry `baseURL`)                              |
+| `urls`          | Optional URL list when a source covers multiple domains; first entry is the base URL |
+| `languages`     | Language codes (`en`, `ru`, ...)                                                     |
+| `contentRating` | `0` safe, `1` suggestive, `2` nsfw                                                   |
+| `minAppVersion` | Minimum Tamdok version (registry metadata)                                           |
+| `maxAppVersion` | Optional upper bound if the source needs an older app build                          |
 
 ## 3. Export module.exports
 
@@ -77,6 +75,22 @@ const source = {
 module.exports = { source };
 ```
 
+### Type checking (optional)
+
+The repository ships `types/tamdok.d.ts`. Annotate `source` with a JSDoc comment to get autocomplete for `ctx`, the parameters of every method, and the objects you return:
+
+```javascript
+/** @type {import("../../types/tamdok").TamdokSourceModule} */
+const source = {
+  async getSearchMangaList({ query, page }, ctx) {
+    // `ctx.request.` suggests get / post / fetch / getBytes
+    return { entries: [], hasNextPage: false };
+  },
+};
+```
+
+Check all sources at once with `npx -p typescript tsc -p .`. The comment is ignored at runtime and the types are not included in the `.tamdok` package. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
+
 ## 4. HTTP and HTML
 
 ```javascript
@@ -89,10 +103,10 @@ const links = html.querySelectorAll("a.item");
 
 `ctx.request` methods:
 
-| Method | Purpose |
-|--------|---------|
-| `get(url, init?)` | GET request |
-| `post(url, init?)` | POST request |
+| Method              | Purpose                      |
+| ------------------- | ---------------------------- |
+| `get(url, init?)`   | GET request                  |
+| `post(url, init?)`  | POST request                 |
 | `fetch(url, init?)` | Any method via `init.method` |
 
 Response shape:

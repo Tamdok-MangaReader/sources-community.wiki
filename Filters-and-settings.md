@@ -132,12 +132,12 @@ For genres with repeated query params (Asura), check `filter.matchAll !== false`
 
 Extra fields on filter definitions (in `getFilters` or parsed from `filters.json`):
 
-| Field | Applies to | Effect |
-|-------|------------|--------|
-| `hideFromHeader` | all | Hide from the inline filter bar; show only in the full filter sheet |
-| `canAscend` | `sort` | Allow toggling ascending/descending direction |
-| `canExclude` | `multiSelect` | Allow excluding tags (not just including) |
-| `usesTagStyle` | `multiSelect` | Render options as tag chips |
+| Field            | Applies to    | Effect                                                              |
+| ---------------- | ------------- | ------------------------------------------------------------------- |
+| `hideFromHeader` | all           | Hide from the inline filter bar; show only in the full filter sheet |
+| `canAscend`      | `sort`        | Allow toggling ascending/descending direction                       |
+| `canExclude`     | `multiSelect` | Allow excluding tags (not just including)                           |
+| `usesTagStyle`   | `multiSelect` | Render options as tag chips                                         |
 
 In `filters.json`, use `"type": "multi-select"` (hyphen). In JavaScript `getFilters`, use `type: "multiSelect"` (camelCase).
 
@@ -253,15 +253,15 @@ if (!showLocked) {
 
 These types work in `source.json` for Tamdok JavaScript sources:
 
-| type | Fields | App UI |
-|------|--------|--------|
-| `group` | `title`, `items[]` | Separate settings card (Aidoku-style) |
-| `section` | `id`, `title` | Section header inside a flat list |
-| `switch` | `id`, `title`, `default?`, `subtitle?` | Toggle |
-| `select` | `id`, `title`, `options[]`, `default?` | Picker |
-| `text` | `id`, `title`, `default?`, `placeholder?`, `secure?` | Text field (masked when `secure: true`) |
-| `link` | `id`, `title`, `url` | Opens URL in browser |
-| `login` | `id`, `title`, `url`, optional `captureLocalStorage` | Opens URL in browser and saves cookies. With `captureLocalStorage: { "key": "auth", "setting": "authToken" }` it instead copies that `localStorage` value of the site into the text setting `authToken` (for sites that keep the access token there; app 1.3+) |
+| type      | Fields                                               | App UI                                                                                                                                                                                                                                                         |
+| --------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `group`   | `title`, `items[]`                                   | Separate settings card (Aidoku-style)                                                                                                                                                                                                                          |
+| `section` | `id`, `title`                                        | Section header inside a flat list                                                                                                                                                                                                                              |
+| `switch`  | `id`, `title`, `default?`, `subtitle?`               | Toggle                                                                                                                                                                                                                                                         |
+| `select`  | `id`, `title`, `options[]`, `default?`               | Picker                                                                                                                                                                                                                                                         |
+| `text`    | `id`, `title`, `default?`, `placeholder?`, `secure?` | Text field (masked when `secure: true`)                                                                                                                                                                                                                        |
+| `link`    | `id`, `title`, `url`                                 | Opens URL in browser                                                                                                                                                                                                                                           |
+| `login`   | `id`, `title`, `url`, optional `captureLocalStorage` | Opens URL in browser and saves cookies. With `captureLocalStorage: { "key": "auth", "setting": "authToken" }` it instead copies that `localStorage` value of the site into the text setting `authToken` (for sites that keep the access token there; app 1.3+) |
 
 Example with grouped server settings:
 
@@ -285,15 +285,15 @@ Example with grouped server settings:
 
 Aidoku sources use a richer settings schema in `settings.json`. Tamdok also renders these when you install Aidoku packages:
 
-| Aidoku type | Tamdok UI |
-|-------------|-----------|
-| `group` / `page` | Section cards with optional footer |
-| `switch` | Toggle (with optional subtitle) |
-| `text` | Text field (`secure` supported) |
-| `select`, `picker`, `segment` | Picker |
-| `multi-select` | Multi-select pills |
-| `editable-list` | Editable string list |
-| `link`, `login` | Opens URL in browser |
+| Aidoku type                   | Tamdok UI                          |
+| ----------------------------- | ---------------------------------- |
+| `group` / `page`              | Section cards with optional footer |
+| `switch`                      | Toggle (with optional subtitle)    |
+| `text`                        | Text field (`secure` supported)    |
+| `select`, `picker`, `segment` | Picker                             |
+| `multi-select`                | Multi-select pills                 |
+| `editable-list`               | Editable string list               |
+| `link`, `login`               | Opens URL in browser               |
 
 For Tamdok JS sources, stick to the smaller set above (`switch`, `select`, `text`, `link`, `group`, `section`).
 

@@ -26,12 +26,12 @@ Optional registry icon: place `static/registry-icon.png` (or set `"icon": "my-ic
 
 ### Package contents
 
-| ZIP path | Source file |
-|----------|-------------|
-| `Payload/source.json` | `source.json` |
-| `Payload/index.js` | `index.js` |
-| `Payload/icon.png` | `icon.png` (if present) |
-| `Payload/filters.json` | `filters.json` (if present) |
+| ZIP path                | Source file                     |
+| ----------------------- | ------------------------------- |
+| `Payload/source.json`   | `source.json`                   |
+| `Payload/index.js`      | `index.js`                      |
+| `Payload/icon.png`      | `icon.png` (if present)         |
+| `Payload/filters.json`  | `filters.json` (if present)     |
 | `Payload/settings.json` | `settings` array in source.json |
 
 ## Testing in Tamdok

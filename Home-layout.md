@@ -13,15 +13,15 @@ If `getHome` is not implemented, the app builds home from `listings` and search.
 
 ## Section kinds
 
-| kind | UI | Use for |
-|------|-----|---------|
-| `scroller` | Horizontal cover strip | Popular, trending |
-| `bigScroller` | Large carousel banner | Hero slider, weekly top |
-| `mangaGrid` | 3-column grid | Rankings, catalog |
-| `mangaList` | Vertical text list | Compact lists |
-| `mangaChapterList` | Cover + chapter label | Latest updates |
-| `filters` | Quick filter chips | Genres on home (Aidoku Filters) |
-| `links` | Link rows | Banners, external URLs (Aidoku Links) |
+| kind               | UI                     | Use for                               |
+| ------------------ | ---------------------- | ------------------------------------- |
+| `scroller`         | Horizontal cover strip | Popular, trending                     |
+| `bigScroller`      | Large carousel banner  | Hero slider, weekly top               |
+| `mangaGrid`        | 3-column grid          | Rankings, catalog                     |
+| `mangaList`        | Vertical text list     | Compact lists                         |
+| `mangaChapterList` | Cover + chapter label  | Latest updates                        |
+| `filters`          | Quick filter chips     | Genres on home (Aidoku Filters)       |
+| `links`            | Link rows              | Banners, external URLs (Aidoku Links) |
 
 ## scroller
 

@@ -1,5 +1,35 @@
 The source module is exported as `module.exports = { source }`. All methods are async. The second argument is always `ctx` (Tamdok context).
 
+## Types
+
+`types/tamdok.d.ts` (in both `sources-community` and `sources`) describes the whole API. Use it through a JSDoc annotation, no build step needed:
+
+```javascript
+/** @type {import("../../types/tamdok").TamdokSourceModule} */
+const source = {/* ... */};
+```
+
+| Type                                                             | Describes                                                                                                      |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `TamdokSourceModule`                                             | The object in `module.exports = { source }`: every method and its signature                                    |
+| `TamdokSourceContext`                                            | The `ctx` argument: `request`, `defaults`, `cookies`, `files`, `sourceId`                                      |
+| `TamdokRequest`, `TamdokResponse`                                | `ctx.request.*` and what it returns (`text`, `json`, `html`, `bytes`)                                          |
+| `Manga`, `Chapter`, `Page`, `MangaPageResult`                    | Data returned to the app                                                                                       |
+| `Listing`, `FilterDefinition`, `FilterValue`, `SourceListParams` | Listings and filters                                                                                           |
+| `HomeLayout`, `HomeComponent`                                    | `getHome` result (see [Home layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/Home-layout)) |
+| `TamdokSourceManifest`, `SourceInfo`, `TamdokSettingDefinition`  | Shape of `source.json`                                                                                         |
+
+Run the check with `npx -p typescript tsc -p .` from the repository root (`tsconfig.json` is included).
+
+Things to know:
+
+- The check is lenient (`strict: false`). `status`, `contentRating`, `viewer` and `kind` suggest the documented values but accept any string, and filters built dynamically are accepted too. The app validates them at runtime.
+- `response.html()` is a node-html-parser element, not a browser DOM: use `querySelector`, `querySelectorAll`, `getAttribute`, `.text`. If `node-html-parser` is not installed in the repository, `html()` is typed as `any`.
+- `ctx.defaults.get` and `ctx.cookies` are typed as `any`.
+- Set `error.fatal = true` to stop the app from retrying a failed request (declared in `types/globals.d.ts`).
+- In templates, `CONFIG` and `HOOKS` are declared in `types/globals.d.ts` (`sources-community` only).
+- The file mirrors `parsers/shared/types.ts` in the Tamdok app repository. Update both when the API changes.
+
 ## Context (ctx)
 
 ```javascript
@@ -46,7 +76,9 @@ The runtime merges your headers with defaults (User-Agent, Referer, Accept). See
 Binary GET for protobuf APIs and encrypted images. It skips the GET cache and request sharing, and the body is read with `await response.bytes()` (a `Uint8Array`). `text()` / `json()` still work on text bodies; `bytes()` throws on responses that did not come from `getBytes`.
 
 ```javascript
-const response = await ctx.request.getBytes(url, { headers: { Referer: base } });
+const response = await ctx.request.getBytes(url, {
+  headers: { Referer: base },
+});
 const bytes = await response.bytes();
 ```
 
@@ -100,10 +132,10 @@ Search and browse.
 
 Series details and chapter list.
 
-| Flag | Fill in |
-|------|---------|
-| `needsDetails` | title, cover, description, authors, artists, tags, status, contentRating, viewer |
-| `needsChapters` | `manga.chapters` |
+| Flag            | Fill in                                                                          |
+| --------------- | -------------------------------------------------------------------------------- |
+| `needsDetails`  | title, cover, description, authors, artists, tags, status, contentRating, viewer |
+| `needsChapters` | `manga.chapters`                                                                 |
 
 **manga.chapters[]:**
 
@@ -141,7 +173,7 @@ description: [
   "Story summary with <br> line breaks.",
   "★★★★✮ 4.5",
   "Alt titles:<br>Alt Title 1<br>Alt Title 2",
-].join("\n\n")
+].join("\n\n");
 ```
 
 Mark chapters that require login with `locked: true`. Filter them in `getMangaUpdate` when a setting like `showLocked` is off.
@@ -163,7 +195,6 @@ Pages for the reader.
 { zipUrl: "https://.../chapter.zip", zipEntry?: "optional/path/filter", thumbnail?: "..." }
 ```
 
-
 `width` and `height` are optional pixel sizes of the image. If the site or API already knows them, return both. The reader uses them to reserve the correct page height **before** the image downloads. That avoids cropped webtoon strips and “skipped” pages while the file is still loading.
 
 - Values are CSS pixels of the **full** image (`720` × `4000`, not a display size).
@@ -174,7 +205,11 @@ Pages for the reader.
 Example (JSON API that includes dimensions):
 
 ```javascript
-return pages.map((page) => ({ url: page.url, ...(page.width > 0 ? { width: page.width } : {}), ...(page.height > 0 ? { height: page.height } : {}), }));
+return pages.map((page) => ({
+  url: page.url,
+  ...(page.width > 0 ? { width: page.width } : {}),
+  ...(page.height > 0 ? { height: page.height } : {}),
+}));
 ```
 
 See [en.asurascans](https://github.com/Tamdok-MangaReader/sources-community/tree/main/sources/en.asurascans) for a live source that does this.
@@ -196,8 +231,8 @@ Dynamic browse tabs. If omitted, `listings` from `source.json` is used.
 ```javascript
 [
   { id: "popular", name: "Popular", kind: "grid" },
-  { id: "latest", name: "Latest", kind: "list" }
-]
+  { id: "latest", name: "Latest", kind: "list" },
+];
 ```
 
 `kind`: `grid` or `list`.

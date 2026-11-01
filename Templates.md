@@ -25,30 +25,39 @@ A source without a `"template"` key works exactly as before.
 
 ```json
 {
-  "info": { "id": "ru.mangalib.tamdok", "name": "MangaLib", "version": 7,
-            "url": "https://mangalib.me", "contentRating": 1 },
+  "info": {
+    "id": "ru.mangalib.tamdok",
+    "name": "MangaLib",
+    "version": 7,
+    "url": "https://mangalib.me",
+    "contentRating": 1
+  },
   "template": "libgroup",
-  "config": { "siteId": 1, "siteName": "MangaLib", "baseUrl": "https://mangalib.me" },
+  "config": {
+    "siteId": 1,
+    "siteName": "MangaLib",
+    "baseUrl": "https://mangalib.me"
+  },
   "settingsOverrides": {
     "apiUrl": { "default": "https://api.cdnlibs.org" }
   }
 }
 ```
 
-| Key | Meaning |
-|-----|---------|
-| `template` | Folder name under `templates/` |
-| `config` | Values handed to the template code as `CONFIG`; merged over `config` defaults from `template.json` |
+| Key                 | Meaning                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `template`          | Folder name under `templates/`                                                                                                       |
+| `config`            | Values handed to the template code as `CONFIG`; merged over `config` defaults from `template.json`                                   |
 | `settingsOverrides` | `{ "<setting id>": { ...fields } }`, shallow-merged into the template's setting with that id (arrays such as `options` are replaced) |
-| anything else | `info`, `listings`, `settings`, ... are deep-merged over the template's `template.json` (objects merge, arrays replace) |
+| anything else       | `info`, `listings`, `settings`, ... are deep-merged over the template's `template.json` (objects merge, arrays replace)              |
 
 ## template.json
 
 Same shape as `source.json` (without `template`), plus:
 
-| Key | Meaning |
-|-----|---------|
-| `config` | Default config values |
+| Key              | Meaning                                                          |
+| ---------------- | ---------------------------------------------------------------- |
+| `config`         | Default config values                                            |
 | `requiredConfig` | Config keys every source must provide; the build fails otherwise |
 
 Strings may contain `{{config.baseUrl}}` or `{{info.url}}`. A string that is exactly one placeholder keeps the value's type. An unresolved placeholder fails the build.
@@ -60,6 +69,8 @@ Plain script with two injected globals:
 - `CONFIG`: the merged config object.
 - `HOOKS`: whatever the source's own `index.js` exports via `module.exports` (an empty object if the source has no `index.js`).
 
+Both are declared in `types/globals.d.ts`. Annotate the template's `source` with `/** @type {import("../../types/tamdok").TamdokSourceModule} */` to get the same autocomplete and checks as in a regular source.
+
 It must define a top-level `const source = { ... }`. Do not write `module.exports`; the builder adds it. Start the file with `/* global CONFIG, HOOKS */`.
 
 Per-site differences that config cannot express go into hooks:
@@ -68,7 +79,10 @@ Per-site differences that config cannot express go into hooks:
 // sources/en.toonily/index.js
 module.exports = {
   modifyRequest(init) {
-    return { ...init, headers: { ...init.headers, Cookie: "toonily-mature=1" } };
+    return {
+      ...init,
+      headers: { ...init.headers, Cookie: "toonily-mature=1" },
+    };
   },
 };
 ```

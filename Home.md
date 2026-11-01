@@ -18,28 +18,28 @@ The format is similar to [Aidoku](https://github.com/Aidoku-Community/sources), 
 
 ## Examples in this repo
 
-| Folder | Description |
-|--------|-------------|
-| `sources/template/` | Minimal scaffold (search, detail, reader) |
-| `sources/en.asurascans/` | Full example: home, listings, filters, settings, API fallback |
-| `sources/multi.mangaplus/` | Binary data: protobuf API, XOR-decrypted images via `getBytes` + `files.saveImage` |
-| `sources/multi.mangafire/` | Request signing (VRF) and `getHome` |
-| `sources/en.batcave/`, `sources/en.readcomicsonline/` | Western comics with `viewer: "rtl"` by default |
-| `sources/ru.senkuro/`, `sources/ru.mangalib/` | Templated sources (see [Templates](Templates)) |
+| Folder                                                | Description                                                                        |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `sources/template/`                                   | Minimal scaffold (search, detail, reader)                                          |
+| `sources/en.asurascans/`                              | Full example: home, listings, filters, settings, API fallback                      |
+| `sources/multi.mangaplus/`                            | Binary data: protobuf API, XOR-decrypted images via `getBytes` + `files.saveImage` |
+| `sources/multi.mangafire/`                            | Request signing (VRF) and `getHome`                                                |
+| `sources/en.batcave/`, `sources/en.readcomicsonline/` | Western comics with `viewer: "rtl"` by default                                     |
+| `sources/ru.senkuro/`, `sources/ru.mangalib/`         | Templated sources (see [Templates](Templates))                                     |
 
 ## Comparison with Aidoku
 
-| Feature | Tamdok JS | Aidoku WASM |
-|---------|-----------|-------------|
-| Language | JavaScript | Rust |
-| HTTP | `ctx.request.get/post/fetch` | Full net API in WASM |
-| Settings | `switch`, `select`, `text`, `link`, `group`, `section` | Full Aidoku schema incl. `multi-select`, `editable-list`, `page` |
-| Home | `getHome()` returns JSON layout | `get_home` + partial results |
-| Filters | `getFilters()` or `filters.json` | `filters.json` or dynamic |
-| Locked chapters | `locked: true` on chapter objects | Same |
-| Binary responses / decoded images | `ctx.request.getBytes`, `ctx.files.saveImage` | Full net + image API |
-| ZIP/CBZ pages | `{ zipUrl, zipEntry? }` in `getPageList` | `PageContent::Zip` |
-| Canvas / WebView JS | Not available | Available in WASM host |
+| Feature                           | Tamdok JS                                              | Aidoku WASM                                                      |
+| --------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
+| Language                          | JavaScript                                             | Rust                                                             |
+| HTTP                              | `ctx.request.get/post/fetch`                           | Full net API in WASM                                             |
+| Settings                          | `switch`, `select`, `text`, `link`, `group`, `section` | Full Aidoku schema incl. `multi-select`, `editable-list`, `page` |
+| Home                              | `getHome()` returns JSON layout                        | `get_home` + partial results                                     |
+| Filters                           | `getFilters()` or `filters.json`                       | `filters.json` or dynamic                                        |
+| Locked chapters                   | `locked: true` on chapter objects                      | Same                                                             |
+| Binary responses / decoded images | `ctx.request.getBytes`, `ctx.files.saveImage`          | Full net + image API                                             |
+| ZIP/CBZ pages                     | `{ zipUrl, zipEntry? }` in `getPageList`               | `PageContent::Zip`                                               |
+| Canvas / WebView JS               | Not available                                          | Available in WASM host                                           |
 
 Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 
@@ -53,6 +53,7 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 - Pages that need decoding (encrypted or split images) return `file://` URLs from `ctx.files.saveImage`; plain pages stay as remote `url`s.
 - Western comics: return `viewer: "rtl"` when the repository wants right-to-left as the default.
 - Do not block the UI: return partial data and set `hasNextPage` correctly.
+- Annotate `source` with `TamdokSourceModule` (`types/tamdok.d.ts`) and run `npx -p typescript tsc -p .` before opening a pull request. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
 
 ## Help
 
