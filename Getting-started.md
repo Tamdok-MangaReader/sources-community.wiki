@@ -89,7 +89,7 @@ const source = {
 };
 ```
 
-Check all sources at once with `npx -p typescript tsc -p .`. The comment is ignored at runtime and the types are not included in the `.tamdok` package. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
+Check all sources at once with `npm run typecheck`, or run `npm run verify` for the type check plus manifest and syntax checks. The comment is ignored at runtime and the types are not included in the `.tamdok` package. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
 
 ## 4. HTTP and HTML
 

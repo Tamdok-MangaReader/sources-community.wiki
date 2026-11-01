@@ -53,7 +53,7 @@ Tamdok JS works well for sites you can parse with HTTP and HTML (or JSON APIs).
 - Pages that need decoding (encrypted or split images) return `file://` URLs from `ctx.files.saveImage`; plain pages stay as remote `url`s.
 - Western comics: return `viewer: "rtl"` when the repository wants right-to-left as the default.
 - Do not block the UI: return partial data and set `hasNextPage` correctly.
-- Annotate `source` with `TamdokSourceModule` (`types/tamdok.d.ts`) and run `npx -p typescript tsc -p .` before opening a pull request. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
+- Annotate `source` with `TamdokSourceModule` (`types/tamdok.d.ts`) and run `npm run verify` (manifest checks + type check) before opening a pull request. The same checks run in CI. See [API reference → Types](https://github.com/Tamdok-MangaReader/sources-community/wiki/API-reference#types).
 
 ## Help
 

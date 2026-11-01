@@ -19,7 +19,7 @@ const source = {/* ... */};
 | `HomeLayout`, `HomeComponent`                                    | `getHome` result (see [Home layout](https://github.com/Tamdok-MangaReader/sources-community/wiki/Home-layout)) |
 | `TamdokSourceManifest`, `SourceInfo`, `TamdokSettingDefinition`  | Shape of `source.json`                                                                                         |
 
-Run the check with `npx -p typescript tsc -p .` from the repository root (`tsconfig.json` is included).
+Run `npm run typecheck` from the repository root (`tsconfig.json` is included). `npm run check` validates manifests and scripts, and `npm run verify` runs both; the same checks run in CI on every pull request.
 
 Things to know:
 
