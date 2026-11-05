@@ -128,6 +128,40 @@ Example:
 
 For genres with repeated query params (Asura), check `filter.matchAll !== false`.
 
+### Excluding options (`canExclude`)
+
+Set `canExclude: true` on a `multiSelect` to let the user exclude options as well as include them. Each tap cycles an option through three states:
+
+1. First tap: **included** (highlighted with the accent color, listed in `filter.included`)
+2. Second tap: **excluded** (shown in red, listed in `filter.excluded`)
+3. Third tap: cleared
+
+Without `canExclude` the cycle has two states (included, cleared) and `filter.excluded` is always empty.
+
+Only enable it when the site or API can really filter by exclusion, and map `filter.excluded` to the matching parameter. If the backend has no such parameter but the source filters results on the client (as the Senkuro template does), apply the exclusion yourself and enable `canExclude` too.
+
+```javascript
+case "multiSelect":
+  for (const id of filter.included ?? []) params.push(["genres[]", id]);
+  for (const id of filter.excluded ?? []) params.push(["genres_exclude[]", id]);
+  break;
+```
+
+In `filters.json`:
+
+```json
+{
+  "type": "multi-select",
+  "id": "genres",
+  "title": "Genre",
+  "options": ["Action", "Romance"],
+  "ids": ["action", "romance"],
+  "canExclude": true
+}
+```
+
+A filter counts as active when it has included or excluded options, so an exclude-only selection is still sent to the source. Do not treat an empty `included` list as "no filter" without also checking `excluded`.
+
 ### Filter definition options
 
 Extra fields on filter definitions (in `getFilters` or parsed from `filters.json`):
@@ -136,7 +170,7 @@ Extra fields on filter definitions (in `getFilters` or parsed from `filters.json
 | ---------------- | ------------- | ------------------------------------------------------------------- |
 | `hideFromHeader` | all           | Hide from the inline filter bar; show only in the full filter sheet |
 | `canAscend`      | `sort`        | Allow toggling ascending/descending direction                       |
-| `canExclude`     | `multiSelect` | Allow excluding tags (not just including)                           |
+| `canExclude`     | `multiSelect` | Three-state options: include, exclude (red), clear. See above       |
 | `usesTagStyle`   | `multiSelect` | Render options as tag chips                                         |
 
 In `filters.json`, use `"type": "multi-select"` (hyphen). In JavaScript `getFilters`, use `type: "multiSelect"` (camelCase).
